@@ -1,0 +1,27 @@
+# ── Sensitive credentials — use config.example.yaml instead ───────────────────
+config.yaml
+
+# ── Telegram session (authenticates as your account) ──────────────────────────
+*.session
+*.session-journal
+
+# ── Local data / database ─────────────────────────────────────────────────────
+data/
+logs/
+
+# ── Python artefacts ──────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Common editor / OS files ──────────────────────────────────────────────────
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

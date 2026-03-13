@@ -1,0 +1,107 @@
+general:
+  timezone: Asia/Baghdad
+  db_path: data/leads.db
+  report_json: data/leads.json
+  scan_limit_per_source: 100
+  scan_interval_minutes: 60
+  max_age_days: 7
+
+filters:
+  locations_any:
+    - erbil
+    - hawler
+    - hewler
+    - kurdistan
+    - اربيل
+    - هه‌ولێر
+    - هەولێر
+  include_terms:
+    - website
+    - web app
+    - system
+    - software
+    - dashboard
+    - data analyst
+    - data analysis
+    - power bi
+    - automation
+    - developer
+    - freelancer
+    - contract
+    - دروستکردنی ویب
+    - سیستەم
+    - پرۆژەی وێب
+    - زانیاری
+    - تحلیل البيانات
+    - تطوير موقع
+    - نظام
+    - مبرمج
+  exclude_terms:
+    - internship
+    - unpaid
+    - volunteer
+
+scoring:
+  location: 25
+  service_match: 20
+  urgency: 10
+  budget: 10
+  fresh_12h: 8
+  fresh_24h: 5
+  source_linkedin: 8
+  source_telegram: 8
+  source_facebook: 6
+
+sources:
+  rss:
+    enabled: true
+    urls:
+      - "https://news.google.com/rss/search?q=erbil+developer+job"
+      - "https://news.google.com/rss/search?q=hawler+web+development"
+      - "https://news.google.com/rss/search?q=اربیل+مطور+ويب"
+      - "https://news.google.com/rss/search?q=هەولێر+سیستەم"
+      - "https://news.google.com/rss/search?q=site:linkedin.com/jobs+erbil"
+      - "https://news.google.com/rss/search?q=site:facebook.com+erbil+web"
+
+  telegram:
+    enabled: true
+    api_id: 123456
+    api_hash: "PUT_API_HASH"
+    phone: "+9647XXXXXXXX"
+    auto_discover_joined: true
+    discovery_keywords:
+      - jobs
+      - hiring
+      - freelance
+      - erbil
+      - hawler
+      - kurdistan
+      - kurd
+      - iraq
+      - وظایف
+      - وظائف
+      - عمل
+      - کار
+      - هەولێر
+      - هه ولير
+      - کارەکان
+    channels:
+      - "@iraqjobs"
+      - "@erbiljobs"
+      - "@kurdistanjobs"
+    limit_per_channel: 60
+
+notify:
+  telegram_enabled: false
+  bot_token: "PUT_BOT_TOKEN"
+  chat_id: "PUT_CHAT_ID"
+  top_n: 7
+  on_new_only: true
+  startup_ping: true
+
+web:
+  host: 0.0.0.0
+  port: 5088
+  auto_scan_on_start: true
+  refresh_secret: "change_me"
+  public_url: "http://127.0.0.1:5088"

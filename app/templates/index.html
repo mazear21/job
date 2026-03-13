@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Erbil Lead Platform</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Erbil Lead Platform</h1>
+      <p>Freelance + Job Requests for Web, Systems, and Data Work</p>
+    </header>
+
+    <section class="controls">
+      <input id="q" type="text" placeholder="Search Kurdish, Arabic, English keywords..." />
+      <select id="minPriority">
+        <option value="0">All priorities</option>
+        <option value="20">20+</option>
+        <option value="35">35+</option>
+        <option value="50">50+</option>
+      </select>
+      <button id="loadBtn">Load</button>
+    </section>
+
+    <section>
+      <div id="meta" class="meta">Loading...</div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <script>
+      async function loadLeads() {
+        const q = document.getElementById('q').value || '';
+        const minPriority = document.getElementById('minPriority').value || '0';
+        const url = `/api/leads?q=${encodeURIComponent(q)}&min_priority=${encodeURIComponent(minPriority)}&limit=250`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        document.getElementById('meta').textContent = `Total: ${data.count}`;
+        const list = document.getElementById('list');
+        list.innerHTML = '';
+
+        for (const item of data.items) {
+          const card = document.createElement('article');
+          card.className = 'card';
+          const detailsId = `d_${item.id}`;
+          card.innerHTML = `
+            <div class="row">
+              <span class="priority">${item.priority}</span>
+              <span class="source">${item.source}</span>
+              <span class="reason">${item.reason || ''}</span>
+            </div>
+            <h3>${item.title || ''}</h3>
+            <p class="summary">${(item.excerpt || '').slice(0, 140)}${(item.excerpt || '').length > 140 ? '...' : ''}</p>
+            <button class="btn-details" data-target="${detailsId}">See details</button>
+            <div id="${detailsId}" class="details hidden">
+              <p>${item.excerpt || ''}</p>
+              <p><strong>Published:</strong> ${item.published_at || 'Unknown'}</p>
+              <a class="btn-open" href="${item.url || '#'}" target="_blank" rel="noopener">Go to post</a>
+            </div>
+          `;
+          list.appendChild(card);
+        }
+
+        document.querySelectorAll('.btn-details').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.target);
+            if (!target) return;
+            const isHidden = target.classList.contains('hidden');
+            target.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Hide details' : 'See details';
+          });
+        });
+      }
+
+      document.getElementById('loadBtn').addEventListener('click', loadLeads);
+      loadLeads();
+      setInterval(loadLeads, 60000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,140 @@
+:root {
+  --bg: #f6f8f5;
+  --ink: #1d2a2f;
+  --brand: #0f6a4f;
+  --brand-2: #124a89;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top right, #e4f3e8 0, var(--bg) 45%);
+  color: var(--ink);
+}
+
+.topbar {
+  padding: 18px 20px;
+  background: linear-gradient(120deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: white;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  opacity: 0.92;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #ffffffc0;
+  backdrop-filter: blur(4px);
+  position: sticky;
+  top: 0;
+}
+
+.controls input,
+.controls select,
+.controls button {
+  padding: 8px 10px;
+  border: 1px solid #c9d5d4;
+  border-radius: 8px;
+}
+
+.controls button {
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+}
+
+.meta {
+  padding: 8px 20px;
+  font-weight: 600;
+}
+
+.list {
+  padding: 0 20px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #d8e4df;
+  padding: 12px;
+}
+
+.card .row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+
+.priority {
+  background: #17372f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.source {
+  color: #124a89;
+  font-weight: 700;
+}
+
+.reason {
+  color: #55646b;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0 0 10px;
+  color: #425158;
+}
+
+.summary {
+  font-size: 0.92rem;
+}
+
+.btn-details,
+.btn-open {
+  display: inline-block;
+  border: 1px solid #c9d5d4;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  background: #f8fbfa;
+  color: #21323a;
+  cursor: pointer;
+}
+
+.btn-open {
+  margin-top: 4px;
+  background: #124a89;
+  color: #fff;
+  border-color: #124a89;
+}
+
+.details {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #d5e2df;
+}
+
+.hidden {
+  display: none;
+}
